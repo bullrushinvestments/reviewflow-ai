@@ -1,0 +1,225 @@
+interface Header {
+  key: string;
+  value: string;
+}
+
+interface Redirect {
+  source: string;
+  destination: string;
+  permanent: boolean;
+}
+
+interface CacheRule {
+  path: string;
+  headers: Record<string, string>;
+  edge: number; // Cache time in seconds for edge CDN
+  browser: number; // Cache time in seconds for browser
+}
+
+interface DeployConfig {
+  build: {
+    command: string;
+    output: string;
+  };
+  env: Record<string, string>;
+  redirects: Redirect[];
+  headers: Array<{ source: string; headers: Header[] }>;
+  cache: CacheRule[];
+  vercel?: {
+    regions: string[];
+  };
+  netlify?: {
+    plugins: string[];
+  };
+}
+
+export const deployConfig: DeployConfig = {
+  // Build configuration for the content business
+  build: {
+    command: 'next build', // Next.js build command
+    output: '.next', // Output directory for the build
+  },
+
+  // Environment variables template
+  env: {
+    NEXT_PUBLIC_SITE_NAME: 'My Content Site',
+    NEXT_PUBLIC_API_URL: '/api',
+    // Add other environment variables as needed
+  },
+
+  // Redirect rules for SEO and user experience
+  redirects: [
+    {
+      source: '/blog/old-post',
+      destination: '/blog/new-post',
+      permanent: true, // Use 301 redirect for permanent redirects
+    },
+    // Add more redirect rules as needed
+  ],
+
+  // Header security policies for enhanced security
+  headers: [
+    {
+      source: '/(.*)',
+      headers: [
+        {
+          key: 'X-Content-Type-Options',
+          value: 'nosniff',
+        },
+        {
+          key: 'X-Frame-Options',
+          value: 'DENY',
+        },
+        {
+          key: 'Referrer-Policy',
+          value: 'strict-origin-when-cross-origin',
+        },
+        // Add more security headers as needed
+      ],
+    },
+  ],
+
+  // Caching strategies for improved performance
+  cache: [
+    {
+      path: '/_next/static/(.*)', // Cache static assets aggressively
+      headers: {
+        'Cache-Control': 'public, max-age=31536000, immutable',
+      },
+      edge: 31536000,
+      browser: 31536000,
+    },
+    {
+      path: '/api/(.*)', // Cache API responses for a shorter duration
+      headers: {
+        'Cache-Control': 'public, max-age=3600',
+      },
+      edge: 3600,
+      browser: 0, // Don't cache API responses in the browser
+    },
+    // Add more caching rules as needed
+  ],
+
+  // Vercel-specific settings
+  vercel: {
+    regions: ['iad1'], // Deploy to the US East region
+  },
+
+  // Netlify-specific settings
+  netlify: {
+    plugins: [], // Add Netlify plugins as needed
+  },
+};
+
+interface Header {
+  key: string;
+  value: string;
+}
+
+interface Redirect {
+  source: string;
+  destination: string;
+  permanent: boolean;
+}
+
+interface CacheRule {
+  path: string;
+  headers: Record<string, string>;
+  edge: number; // Cache time in seconds for edge CDN
+  browser: number; // Cache time in seconds for browser
+}
+
+interface DeployConfig {
+  build: {
+    command: string;
+    output: string;
+  };
+  env: Record<string, string>;
+  redirects: Redirect[];
+  headers: Array<{ source: string; headers: Header[] }>;
+  cache: CacheRule[];
+  vercel?: {
+    regions: string[];
+  };
+  netlify?: {
+    plugins: string[];
+  };
+}
+
+export const deployConfig: DeployConfig = {
+  // Build configuration for the content business
+  build: {
+    command: 'next build', // Next.js build command
+    output: '.next', // Output directory for the build
+  },
+
+  // Environment variables template
+  env: {
+    NEXT_PUBLIC_SITE_NAME: 'My Content Site',
+    NEXT_PUBLIC_API_URL: '/api',
+    // Add other environment variables as needed
+  },
+
+  // Redirect rules for SEO and user experience
+  redirects: [
+    {
+      source: '/blog/old-post',
+      destination: '/blog/new-post',
+      permanent: true, // Use 301 redirect for permanent redirects
+    },
+    // Add more redirect rules as needed
+  ],
+
+  // Header security policies for enhanced security
+  headers: [
+    {
+      source: '/(.*)',
+      headers: [
+        {
+          key: 'X-Content-Type-Options',
+          value: 'nosniff',
+        },
+        {
+          key: 'X-Frame-Options',
+          value: 'DENY',
+        },
+        {
+          key: 'Referrer-Policy',
+          value: 'strict-origin-when-cross-origin',
+        },
+        // Add more security headers as needed
+      ],
+    },
+  ],
+
+  // Caching strategies for improved performance
+  cache: [
+    {
+      path: '/_next/static/(.*)', // Cache static assets aggressively
+      headers: {
+        'Cache-Control': 'public, max-age=31536000, immutable',
+      },
+      edge: 31536000,
+      browser: 31536000,
+    },
+    {
+      path: '/api/(.*)', // Cache API responses for a shorter duration
+      headers: {
+        'Cache-Control': 'public, max-age=3600',
+      },
+      edge: 3600,
+      browser: 0, // Don't cache API responses in the browser
+    },
+    // Add more caching rules as needed
+  ],
+
+  // Vercel-specific settings
+  vercel: {
+    regions: ['iad1'], // Deploy to the US East region
+  },
+
+  // Netlify-specific settings
+  netlify: {
+    plugins: [], // Add Netlify plugins as needed
+  },
+};
